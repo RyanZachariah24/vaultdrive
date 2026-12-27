@@ -1,0 +1,25 @@
+app = "vaultdrive"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  HOST = "0.0.0.0"
+  PORT = "4000"
+  DATA_DIR = "/data"
+  REGISTRATION_MODE = "invite"
+  ENCRYPTION_ENABLED = "true"
+  COMPRESSION_ENABLED = "true"
+
+[http_service]
+  internal_port = 4000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "vaultdrive_data"
+  destination = "/data"
